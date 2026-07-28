@@ -1,0 +1,52 @@
+<!--
+  octopus.svg
+  Doctor Octopus mechanical tentacle icon — used on one of the losing portal reveals.
+  Illustrative / iconographic style to avoid character licensing concerns.
+  Viewbox: 0 0 100 100
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Doctor Octopus tentacle — villain trap">
+  <title>Doctor Octopus Mechanical Tentacle</title>
+
+  <!-- Glow backdrop -->
+  <circle cx="50" cy="50" r="44" fill="#1a1a2e" opacity="0.5"/>
+
+  <!-- Central reactor core -->
+  <circle cx="50" cy="50" r="16" fill="#2d2d4a"/>
+  <circle cx="50" cy="50" r="12" fill="#3a3a60"/>
+  <circle cx="50" cy="50" r="7"  fill="#E53E3E" opacity="0.85"/>
+  <circle cx="50" cy="50" r="3"  fill="#FFD700"/>
+
+  <!-- Tentacle 1 — top-left, curling out -->
+  <path d="M40 40 Q20 20 10 30 Q18 38 26 32 Q30 28 38 36"
+        fill="none" stroke="#9F7AEA" stroke-width="5" stroke-linecap="round"/>
+  <!-- Claw tip -->
+  <path d="M10 30 Q6 24 12 22 Q10 28 10 30Z" fill="#C0C0C0"/>
+  <path d="M10 30 Q4 28 8 22 Q12 26 10 30Z" fill="#A0A0A0"/>
+
+  <!-- Tentacle 2 — top-right, curling out -->
+  <path d="M60 40 Q80 20 90 30 Q82 38 74 32 Q70 28 62 36"
+        fill="none" stroke="#9F7AEA" stroke-width="5" stroke-linecap="round"/>
+  <!-- Claw tip -->
+  <path d="M90 30 Q94 24 88 22 Q90 28 90 30Z" fill="#C0C0C0"/>
+  <path d="M90 30 Q96 28 92 22 Q88 26 90 30Z" fill="#A0A0A0"/>
+
+  <!-- Tentacle 3 — bottom-left, curling out -->
+  <path d="M40 60 Q20 80 10 70 Q18 62 26 68 Q30 72 38 64"
+        fill="none" stroke="#9F7AEA" stroke-width="5" stroke-linecap="round"/>
+  <!-- Claw tip -->
+  <path d="M10 70 Q6 76 12 78 Q10 72 10 70Z" fill="#C0C0C0"/>
+  <path d="M10 70 Q4 72 8 78 Q12 74 10 70Z" fill="#A0A0A0"/>
+
+  <!-- Tentacle 4 — bottom-right, curling out -->
+  <path d="M60 60 Q80 80 90 70 Q82 62 74 68 Q70 72 62 64"
+        fill="none" stroke="#9F7AEA" stroke-width="5" stroke-linecap="round"/>
+  <!-- Claw tip -->
+  <path d="M90 70 Q94 76 88 78 Q90 72 90 70Z" fill="#C0C0C0"/>
+  <path d="M90 70 Q96 72 92 78 Q88 74 90 70Z" fill="#A0A0A0"/>
+
+  <!-- Segment rings on tentacles (mechanical detail) -->
+  <circle cx="28" cy="31" r="2.5" fill="#C0C0C0" opacity="0.8"/>
+  <circle cx="72" cy="31" r="2.5" fill="#C0C0C0" opacity="0.8"/>
+  <circle cx="28" cy="69" r="2.5" fill="#C0C0C0" opacity="0.8"/>
+  <circle cx="72" cy="69" r="2.5" fill="#C0C0C0" opacity="0.8"/>
+</svg>

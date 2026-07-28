@@ -1,0 +1,40 @@
+<!--
+  spider.svg
+  Spider-Man web icon — used on the winning portal reveal.
+  Illustrative / iconographic style to avoid character licensing concerns.
+  Viewbox: 0 0 100 100
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Spider-Man web — correct dimension">
+  <title>Spider-Man Web</title>
+
+  <!-- Outer web ring -->
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#E53E3E" stroke-width="2.5" opacity="0.6"/>
+  <circle cx="50" cy="50" r="32" fill="none" stroke="#E53E3E" stroke-width="2" opacity="0.5"/>
+  <circle cx="50" cy="50" r="18" fill="none" stroke="#E53E3E" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Web radial lines (8 spokes) -->
+  <line x1="50" y1="4"  x2="50" y2="96" stroke="#E53E3E" stroke-width="1.5" opacity="0.5"/>
+  <line x1="4"  y1="50" x2="96" y2="50" stroke="#E53E3E" stroke-width="1.5" opacity="0.5"/>
+  <line x1="17" y1="17" x2="83" y2="83" stroke="#E53E3E" stroke-width="1.5" opacity="0.5"/>
+  <line x1="83" y1="17" x2="17" y2="83" stroke="#E53E3E" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Spider body -->
+  <ellipse cx="50" cy="48" rx="10" ry="13" fill="#E53E3E"/>
+
+  <!-- Spider head -->
+  <circle cx="50" cy="32" r="8" fill="#E53E3E"/>
+
+  <!-- Spider eyes -->
+  <ellipse cx="46.5" cy="30" rx="3" ry="4" fill="white" transform="rotate(-10,46.5,30)"/>
+  <ellipse cx="53.5" cy="30" rx="3" ry="4" fill="white" transform="rotate(10,53.5,30)"/>
+
+  <!-- Spider legs — left side -->
+  <line x1="42" y1="46" x2="18" y2="36" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="42" y1="50" x2="16" y2="50" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="42" y1="54" x2="20" y2="64" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Spider legs — right side -->
+  <line x1="58" y1="46" x2="82" y2="36" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="58" y1="50" x2="84" y2="50" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="58" y1="54" x2="80" y2="64" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,39 @@
+<!--
+  goblin.svg
+  Green Goblin pumpkin bomb icon — used on one of the losing portal reveals.
+  Illustrative / iconographic style to avoid character licensing concerns.
+  Viewbox: 0 0 100 100
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Green Goblin pumpkin bomb — villain trap">
+  <title>Green Goblin Pumpkin Bomb</title>
+
+  <!-- Glow backdrop -->
+  <circle cx="50" cy="54" r="38" fill="#1a3a1a" opacity="0.6"/>
+
+  <!-- Pumpkin body segments -->
+  <ellipse cx="50" cy="58" rx="30" ry="26" fill="#3a7a0a"/>
+  <ellipse cx="38" cy="58" rx="10" ry="24" fill="#2d6008" opacity="0.7"/>
+  <ellipse cx="62" cy="58" rx="10" ry="24" fill="#2d6008" opacity="0.7"/>
+  <ellipse cx="50" cy="58" rx="10" ry="26" fill="#4a9010"/>
+
+  <!-- Stem -->
+  <rect x="46" y="28" width="8" height="14" rx="3" fill="#5a3a0a"/>
+  <!-- Leaf curl -->
+  <path d="M54 34 Q68 22 62 14 Q58 26 54 34Z" fill="#2d6008"/>
+
+  <!-- Goblin face — eyes (triangular, menacing) -->
+  <polygon points="36,50 30,42 44,44" fill="#aaff00"/>
+  <polygon points="64,50 70,42 56,44" fill="#aaff00"/>
+
+  <!-- Goblin face — nose -->
+  <ellipse cx="50" cy="57" rx="4" ry="3" fill="#1a4a00"/>
+
+  <!-- Goblin face — jagged grin -->
+  <path d="M34 66 L38 62 L42 66 L46 62 L50 66 L54 62 L58 66 L62 62 L66 66"
+        fill="none" stroke="#aaff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fuse spark at top -->
+  <circle cx="50" cy="27" r="3" fill="#FFD700"/>
+  <line x1="50" y1="24" x2="46" y2="18" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+  <line x1="46" y1="18" x2="52" y2="13" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+</svg>
