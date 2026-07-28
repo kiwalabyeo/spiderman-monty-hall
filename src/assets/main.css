@@ -1,0 +1,713 @@
+/* ============================================================
+   main.css — Global styles & design system tokens
+   Spider-Man: Multiverse Door Challenge
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS Custom Properties (Design Tokens)
+   ------------------------------------------------------------ */
+:root {
+  /* Brand palette */
+  --color-primary:    #e53e3e;  /* Spider-Man red  */
+  --color-secondary:  #2b6cb0;  /* Portal blue     */
+  --color-accent:     #9f7aea;  /* Multiverse glow */
+  --color-gold:       #ffd700;  /* Fuse / highlight */
+
+  /* Surfaces */
+  --color-bg:         #0d0d1a;  /* Deep space background */
+  --color-surface:    #1a1a2e;  /* Card / panel background */
+  --color-surface-2:  #16213e;  /* Slightly lighter surface */
+  --color-border:     #2d2d5e;  /* Subtle borders */
+
+  /* Text */
+  --color-text:       #f7fafc;  /* Primary text    */
+  --color-muted:      #a0aec0;  /* Secondary text  */
+  --color-web:        #c0c0c0;  /* Web-silver      */
+
+  /* Semantic */
+  --color-win:        #48bb78;  /* Success green   */
+  --color-lose:       #e53e3e;  /* Danger red      */
+
+  /* Typography */
+  --font-display:     'Bangers', cursive;
+  --font-body:        'Inter', system-ui, sans-serif;
+
+  /* Spacing scale (8px base) */
+  --space-1:  0.25rem;  /*  4px */
+  --space-2:  0.5rem;   /*  8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Border radius */
+  --radius-sm:  0.375rem;
+  --radius-md:  0.75rem;
+  --radius-lg:  1.25rem;
+  --radius-full: 9999px;
+
+  /* Shadows / glows */
+  --glow-primary:  0 0 18px rgba(229, 62, 62, 0.55);
+  --glow-accent:   0 0 24px rgba(159, 122, 234, 0.6);
+  --glow-win:      0 0 20px rgba(72, 187, 120, 0.55);
+  --glow-portal:   0 0 40px rgba(159, 122, 234, 0.4), 0 0 80px rgba(43, 108, 176, 0.25);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+}
+
+/* ------------------------------------------------------------
+   2. Reset & Base
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+
+  /* Subtle star-field background */
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(159, 122, 234, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(43, 108, 176, 0.08) 0%, transparent 50%);
+}
+
+/* Remove default list styles */
+ul, ol {
+  list-style: none;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove focus ring for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ------------------------------------------------------------
+   3. Typography
+   ------------------------------------------------------------ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+
+p {
+  max-width: 65ch;
+}
+
+/* ------------------------------------------------------------
+   4. App Layout
+   ------------------------------------------------------------ */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-wrapper {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "narrator"
+    "main"
+    "footer";
+  min-height: 100dvh;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 var(--space-4);
+}
+
+/* Large screens: game area + sidebar side by side */
+@media (min-width: 1024px) {
+  .app-wrapper {
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "narrator narrator"
+      "main     sidebar"
+      "footer   footer";
+  }
+}
+
+/* ------------------------------------------------------------
+   5. Narrator Bar
+   ------------------------------------------------------------ */
+.narrator-bar {
+  grid-area: narrator;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-6);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.narrator-bar__label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
+}
+
+.narrator-bar__text {
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--color-text);
+  min-height: 1.6em;
+  transition: opacity var(--transition-base);
+}
+
+/* ------------------------------------------------------------
+   6. Main Game Area
+   ------------------------------------------------------------ */
+.game-area {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-4);
+}
+
+.game-area__title {
+  color: var(--color-primary);
+  text-shadow: var(--glow-primary);
+  text-align: center;
+}
+
+/* Portal grid: 3 columns on desktop, responsive below */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 680px;
+}
+
+@media (max-width: 600px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+    max-width: 260px;
+  }
+}
+
+/* ------------------------------------------------------------
+   7. Portal Card
+   ------------------------------------------------------------ */
+.portal-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+  user-select: none;
+}
+
+.portal-card:hover:not(.portal-card--revealed):not(.portal-card--open) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--glow-portal);
+  border-color: var(--color-accent);
+}
+
+/* Portal number label */
+.portal-card__number {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  z-index: 2;
+  transition: color var(--transition-base);
+}
+
+/* Closed state — swirling portal face */
+.portal-card__swirl {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-card__swirl-ring {
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-accent),
+    var(--color-secondary),
+    var(--color-primary),
+    var(--color-accent)
+  );
+  animation: portal-spin 3s linear infinite;
+  opacity: 0.75;
+  filter: blur(2px);
+}
+
+@keyframes portal-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Inner dark core over swirl */
+.portal-card__swirl::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+/* Content (icon) shown after open/reveal */
+.portal-card__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.portal-card__icon {
+  width: 60%;
+  max-width: 80px;
+}
+
+.portal-card__label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* --- State: selected --- */
+.portal-card--selected {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px var(--color-secondary), var(--glow-portal);
+}
+
+.portal-card--selected .portal-card__number {
+  color: var(--color-secondary);
+}
+
+/* --- State: revealed (losing portal shown by host) --- */
+.portal-card--revealed {
+  cursor: default;
+  border-color: var(--color-primary);
+  box-shadow: var(--glow-primary);
+  opacity: 0.75;
+}
+
+.portal-card--revealed .portal-card__swirl {
+  display: none;
+}
+
+.portal-card--revealed .portal-card__content {
+  opacity: 1;
+  background: rgba(229, 62, 62, 0.08);
+}
+
+.portal-card--revealed .portal-card__label {
+  color: var(--color-primary);
+}
+
+/* --- State: open (win) --- */
+.portal-card--open-win {
+  cursor: default;
+  border-color: var(--color-win);
+  box-shadow: var(--glow-win);
+}
+
+.portal-card--open-win .portal-card__swirl {
+  display: none;
+}
+
+.portal-card--open-win .portal-card__content {
+  opacity: 1;
+  background: rgba(72, 187, 120, 0.08);
+}
+
+.portal-card--open-win .portal-card__label {
+  color: var(--color-win);
+}
+
+/* --- State: open (lose) --- */
+.portal-card--open-lose {
+  cursor: default;
+  border-color: var(--color-primary);
+  box-shadow: var(--glow-primary);
+}
+
+.portal-card--open-lose .portal-card__swirl {
+  display: none;
+}
+
+.portal-card--open-lose .portal-card__content {
+  opacity: 1;
+  background: rgba(229, 62, 62, 0.08);
+}
+
+.portal-card--open-lose .portal-card__label {
+  color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------
+   8. Action Bar
+   ------------------------------------------------------------ */
+.action-bar {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 56px;
+  align-items: center;
+}
+
+/* Base button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary (Stay) */
+.btn--primary {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  border-color: var(--color-secondary);
+}
+
+.btn--primary:hover {
+  background-color: #3182ce;
+  box-shadow: 0 0 16px rgba(43, 108, 176, 0.55);
+}
+
+/* Danger (Switch) */
+.btn--danger {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+.btn--danger:hover {
+  background-color: #c53030;
+  box-shadow: var(--glow-primary);
+}
+
+/* Ghost (Play Again) */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--ghost:hover {
+  background-color: rgba(159, 122, 234, 0.15);
+  box-shadow: var(--glow-accent);
+}
+
+/* ------------------------------------------------------------
+   9. Sidebar
+   ------------------------------------------------------------ */
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-4) var(--space-8) var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    grid-area: unset;
+    padding: 0 var(--space-4) var(--space-8);
+  }
+}
+
+/* ------------------------------------------------------------
+   10. Stats Panel
+   ------------------------------------------------------------ */
+.stats-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+}
+
+.stats-panel__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+}
+
+.stats-panel__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: var(--space-1) 0;
+  color: var(--color-muted);
+}
+
+.stats-panel__row strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.stats-panel__section {
+  margin-top: var(--space-4);
+}
+
+.stats-panel__section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+.stats-panel__win-rate {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.stats-panel__win-rate--good  { color: var(--color-win); }
+.stats-panel__win-rate--bad   { color: var(--color-primary); }
+
+/* ------------------------------------------------------------
+   11. Insight Panel
+   ------------------------------------------------------------ */
+.insight-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.insight-panel__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-align: left;
+}
+
+.insight-panel__toggle:hover {
+  background: rgba(159, 122, 234, 0.08);
+}
+
+.insight-panel__toggle-icon {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  transition: transform var(--transition-base);
+  flex-shrink: 0;
+}
+
+.insight-panel--open .insight-panel__toggle-icon {
+  transform: rotate(180deg);
+}
+
+.insight-panel__body {
+  padding: 0 var(--space-6) var(--space-5);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--color-border);
+}
+
+.insight-panel__body p + p {
+  margin-top: var(--space-3);
+}
+
+.insight-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.insight-table th,
+.insight-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.insight-table th {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.insight-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ------------------------------------------------------------
+   12. Result Banner
+   ------------------------------------------------------------ */
+.result-banner {
+  text-align: center;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: 0.06em;
+  animation: banner-in 0.35s ease-out both;
+}
+
+.result-banner--win {
+  background: rgba(72, 187, 120, 0.12);
+  border: 1px solid var(--color-win);
+  color: var(--color-win);
+  box-shadow: var(--glow-win);
+}
+
+.result-banner--lose {
+  background: rgba(229, 62, 62, 0.12);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: var(--glow-primary);
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ------------------------------------------------------------
+   13. Footer
+   ------------------------------------------------------------ */
+.app-footer {
+  grid-area: footer;
+  text-align: center;
+  padding: var(--space-4);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ------------------------------------------------------------
+   14. Utility Classes
+   ------------------------------------------------------------ */
+
+/* Visually hidden — accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------
+   15. High Contrast Mode Support
+   ------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .portal-card {
+    border: 2px solid ButtonText;
+  }
+
+  .portal-card--selected {
+    border-color: Highlight;
+    outline: 3px solid Highlight;
+  }
+
+  .btn {
+    forced-color-adjust: none;
+    border: 2px solid ButtonText;
+  }
+
+  .portal-card__swirl-ring {
+    background: ButtonText;
+  }
+}
